@@ -1,0 +1,3 @@
+-- 0009 (community core): no-op. The pro chain creates its platform
+-- security table here; community deployments never create it, keeping
+-- migration histories aligned by filename.

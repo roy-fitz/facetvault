@@ -1,0 +1,3 @@
+-- Community core: no-op. The pro 0004 migration only touches
+-- pro-only tables, which a community install never creates.
+-- Kept (same filename) so core/pro migration histories stay aligned.

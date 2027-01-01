@@ -1,0 +1,17 @@
+# FacetVault migrations (community)
+
+The core migration chain lives in `apps/api/drizzle/migrations/core/`
+(`0000`–`0009`, applied in filename order; `migrations_dir` in
+`apps/api/wrangler.toml` points there). It creates only the
+single-user core tables: system_settings, users, sessions,
+vault_accounts, vault_identities, identity_accounts, vault_assets,
+sync_tombstones, rate_limits, audit_logs.
+
+Filenames match the upstream chain so histories stay aligned;
+migrations that only touched multi-user tables are no-op comment
+files here.
+
+Rules: additive only (`ADD COLUMN` with defaults, new
+tables/indexes, in-place `UPDATE` renames); never drop/rebuild a
+table holding user data. D1 has no interactive transactions; app
+code uses `db.batch`.

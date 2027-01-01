@@ -1,0 +1,18 @@
+{
+  "name": "facetvault",
+  "packageManager": "pnpm@9.15.9",
+  "private": true,
+  "scripts": {
+    "build": "pnpm build:community:web",
+    "build:community:api": "pnpm build:libs && pnpm --filter @facetvault/api typecheck && CFG=wrangler.community.toml && { [ -f apps/api/$CFG ] || CFG=wrangler.toml; } && pnpm --filter @facetvault/api exec wrangler deploy --dry-run --config $CFG --outdir ../../.wrangler/dry-run-community",
+    "build:community:web": "pnpm build:libs && VITE_EDITION=community pnpm --filter @facetvault/web build",
+    "build:demo": "pnpm build:libs && VITE_EDITION=demo VITE_API_BASE_URL= pnpm --filter @facetvault/web build",
+    "build:libs": "pnpm --filter @facetvault/shared build && pnpm --filter @facetvault/core-crypto build && pnpm --filter @facetvault/features build",
+    "db:backup": "node scripts/db.mjs backup",
+    "db:migrate:local": "node scripts/db.mjs migrate:local",
+    "db:migrate:remote": "node scripts/db.mjs migrate:remote",
+    "export:community": "node scripts/export-community.mjs",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck"
+  }
+}

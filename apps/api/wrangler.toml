@@ -1,0 +1,30 @@
+# FacetVault Community / Personal (single-user self-hosted).
+#
+# Naming: Worker facetvault-personal-api, D1 facetvault-personal-db,
+# Pages facetvault-personal-web (see README "Editions & naming").
+# In the community export (scripts/export-community.mjs) this file is
+# renamed to wrangler.toml and wrangler.pro.toml is excluded.
+#
+# First deploy: create your own D1 and paste its id below:
+#   wrangler d1 create facetvault-personal-db
+name = "facetvault-personal-api"
+main = "src/entry-cf.ts"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "facetvault-personal-db"
+database_id = "00000000-0000-0000-0000-000000000000" # TODO: replace with your D1 id
+# Core-only migration chain (no pro tables). See
+# drizzle/migrations/README.
+migrations_dir = "drizzle/migrations/core"
+
+[vars]
+EDITION = "community"
+# TODO: set to your Pages origin, e.g. https://facetvault-personal-web.pages.dev
+APP_BASE_URL = "https://facetvault-personal-web.pages.dev"
+COOKIE_SAME_SITE = "None"
+
+[triggers]
+crons = ["0 3 * * *"]

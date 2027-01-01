@@ -1,0 +1,150 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+/* FacetVault v3.0 Apple-native tokens — see /DESIGN.md (project root).
+   Canvas carries grouped surface cards; never white canvas + grey cards. */
+:root{
+  --canvas:#f5f5f7; --sidebar:#efeff2; --list:#f5f5f7; --surface:#ffffff;
+  --hover:#e8e8ed; --hairline:rgba(0,0,0,.08);
+  --text-primary:#1d1d1f; --text-secondary:#515154; --text-muted:#86868b;
+  --apple-blue:#0071e3; --apple-link:#005bb5;
+  --danger:#ff3b30; --danger-text:#d70015;
+  --ok:#34c759; --ok-text:#1d7a34;
+  --warn:#ff9f0a; --warn-text:#b25000;
+  --glass:rgba(245,245,247,.82);
+  --shadow-card:0 1px 2px rgba(0,0,0,.04);
+  --shadow-modal:0 12px 36px rgba(0,0,0,.18);
+  --bg:var(--canvas); --muted:var(--hover); --border:var(--hairline);
+  /* RGB channels so Tailwind opacity modifiers (bg-warn/10) actually render */
+  --canvas-rgb:245 245 247; --sidebar-rgb:239 239 242; --list-rgb:245 245 247;
+  --surface-rgb:255 255 255; --hover-rgb:232 232 237;
+  --text-rgb:29 29 31; --sub-rgb:81 81 84; --faint-rgb:134 134 139;
+  --primary-rgb:0 91 181; --primary-solid-rgb:0 113 227;
+  --danger-rgb:255 59 48; --danger-text-rgb:215 0 21;
+  --ok-rgb:52 199 89; --ok-text-rgb:29 122 52;
+  --warn-rgb:255 159 10; --warn-text-rgb:178 80 0;
+  --divider:var(--hairline); --text:var(--text-primary); --sub:var(--text-secondary);
+  --primary:var(--apple-link); --primary-solid:var(--apple-blue);
+}
+.dark{
+  --canvas:#000000; --sidebar:#141416; --list:#161618; --surface:#1c1c1e;
+  --hover:#2c2c2e; --hairline:rgba(255,255,255,.10);
+  --text-primary:#f5f5f7; --text-secondary:#a1a1a6; --text-muted:#6e6e73;
+  --apple-blue:#0071e3; --apple-link:#409cff;
+  --danger:#ff453a; --danger-text:#ff6961;
+  --ok:#30d158; --ok-text:#30d158;
+  --warn:#ff9f0a; --warn-text:#ffb340;
+  --glass:rgba(28,28,30,.82);
+  --shadow-card:none;
+  --shadow-modal:0 16px 48px rgba(0,0,0,.55);
+  --canvas-rgb:0 0 0; --sidebar-rgb:20 20 22; --list-rgb:22 22 24;
+  --surface-rgb:28 28 30; --hover-rgb:44 44 46;
+  --text-rgb:245 245 247; --sub-rgb:161 161 166; --faint-rgb:110 110 115;
+  --primary-rgb:64 156 255; --primary-solid-rgb:0 113 227;
+  --danger-rgb:255 69 58; --danger-text-rgb:255 105 97;
+  --ok-rgb:48 209 88; --ok-text-rgb:48 209 88;
+  --warn-rgb:255 159 10; --warn-text-rgb:255 179 64;
+}
+html{color-scheme:light}
+.dark{color-scheme:dark}
+body{background:var(--canvas);color:var(--text-primary);
+  font-family:"SF Pro Text",-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;
+  letter-spacing:-0.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif}
+::selection{background:color-mix(in srgb,var(--apple-blue) 28%,transparent)}
+.mono{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+input,select,textarea{outline:none;caret-color:var(--apple-blue)}
+textarea{resize:none}
+/* Bare inputs live inside a container that owns the single focus ring
+   (command palette, email-domain combo, tag input): never stain them. */
+input:not(.fv-bare-input):focus,select:not(.fv-bare-input):focus,textarea:not(.fv-bare-input):focus{border-color:var(--apple-blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--apple-blue) 22%,transparent)}
+.fv-bare-input:focus{outline:none;box-shadow:none}
+/* Frosted material: top bars, command palette, mobile tab bar, floating bars only. */
+.fv-glass{background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+.fv-shadow-modal{box-shadow:var(--shadow-modal)}
+.fv-shadow-card{box-shadow:var(--shadow-card)}
+*{scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.22) transparent}
+.dark *{scrollbar-color:rgba(255,255,255,.20) transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(0,0,0,.22);border:2px solid transparent;background-clip:content-box;border-radius:9999px}
+::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.38);background-clip:content-box}
+.dark ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.20);background-clip:content-box}
+.dark ::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.34);background-clip:content-box}
+button:focus-visible,a:focus-visible,[role="checkbox"]:focus-visible,[role="button"]:focus-visible,[role="switch"]:focus-visible{outline:none;box-shadow:0 0 0 2px var(--canvas),0 0 0 4px color-mix(in srgb,var(--apple-blue) 65%,transparent)}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+@keyframes fv-modal-in{from{opacity:0;transform:translate(-50%,-50%) scale(.98)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes fv-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes fv-menu-in{from{opacity:0;transform:scale(.98) translateY(-2px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes fv-toast-in{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fv-capsule-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.fv-modal{animation:fv-modal-in 150ms cubic-bezier(0.32,0.72,0,1)}
+.fv-overlay{animation:fv-fade-in 150ms cubic-bezier(0.32,0.72,0,1)}
+.fv-menu{animation:fv-menu-in 150ms cubic-bezier(0.32,0.72,0,1);transform-origin:top right}
+.fv-pop{animation:fv-menu-in 150ms cubic-bezier(0.32,0.72,0,1);transform-origin:top left}
+.fv-toast{animation:fv-toast-in 150ms cubic-bezier(0.32,0.72,0,1)}
+.fv-capsule{animation:fv-capsule-in 150ms cubic-bezier(0.32,0.72,0,1)}
+.fv-blur-sensitive{transition:filter 150ms cubic-bezier(0.32,0.72,0,1)}
+.fv-privacy .fv-private{filter:blur(5px);transition:filter 200ms cubic-bezier(0.32,0.72,0,1)}
+.fv-privacy .fv-private:hover,.fv-privacy .fv-private:focus-within,.fv-privacy .fv-private:active{filter:blur(0)}
+@keyframes fv-totp-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.fv-totp-code{animation:fv-totp-in 200ms cubic-bezier(0.32,0.72,0,1)}
+@keyframes fv-logo-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.fv-logo-syncing{animation:fv-logo-pulse 1.2s ease-in-out infinite}
+.fv-logo-glow{filter:drop-shadow(0 0 6px rgba(0,113,227,.55));transition:filter 200ms ease}
+.fv-logo-offline{filter:saturate(.35);opacity:.75}
+/* Detail canvas container queries: hero actions inline once pane is wide;
+   credential rows use the fixed 88px label column at >=384px pane width. */
+.fv-cq{container-type:inline-size}
+@container (min-width:560px){
+  .fv-hero-actions{width:auto}
+  .fv-hero-copy{flex:none}
+}
+@container (min-width:384px){
+  .fv-field-line{flex-direction:row;align-items:center;gap:12px}
+  .fv-field-label{width:88px}
+  .fv-copy-hint{opacity:0}
+  .group\/row:hover .fv-copy-hint,.group\/row:focus-visible .fv-copy-hint{opacity:1}
+}
+
+/* ---- Pixel tiers (2026-12-29 closeout) ----
+   Buttons: mobile (<md) every clickable >=44px, icon-only >=44x44;
+   desktop primary/form 36px (shared btn/input classes), secondary
+   capsule/toolbar/icon/menu/tab >=32px, icon-only >=32x32.
+   Exceptions: .fv-badge-btn (⌘K/esc badge) and the date-picker
+   popover internals (explicit h-7 capsules / h-8 cells, total <390px).
+   Press: solid/secondary/capsule/icon scale .98; pure-text (.fv-textbtn)
+   fades to .7. All 150ms. */
+button,a[href],[role="button"],[role="tab"],[role="menuitem"],[role="option"],[role="radio"]{
+  transition:transform 150ms cubic-bezier(0.32,0.72,0,1),opacity 150ms cubic-bezier(0.32,0.72,0,1),
+    background-color 150ms cubic-bezier(0.32,0.72,0,1),color 150ms cubic-bezier(0.32,0.72,0,1),
+    border-color 150ms cubic-bezier(0.32,0.72,0,1),box-shadow 150ms cubic-bezier(0.32,0.72,0,1)}
+button:not(:disabled):active,a[href]:active,[role="button"]:active,[role="tab"]:active,[role="radio"]:active{
+  transform:scale(0.98)}
+button.fv-textbtn:not(:disabled):active,a.fv-textbtn:active,
+[role="menuitem"]:active,[role="option"]:active,
+button[role="checkbox"]:active,button[role="switch"]:active,
+button[class*="translate"]:active,a[class*="translate"]:active{transform:none}
+button.fv-textbtn:not(:disabled):active,a.fv-textbtn:active{opacity:.7}
+@media (prefers-reduced-motion: reduce){
+  button:not(:disabled):active,a[href]:active,[role="button"]:active{transform:none}
+}
+/* :where() keeps these floors at zero specificity so explicit Tailwind
+   tiers (md:min-h-9 primary/form, md:min-h-8 secondary) always win. */
+@media (max-width:767.98px){
+  :where(button:not(.fv-badge-btn),a[href]:not(.fv-badge-btn),[role="button"],[role="tab"],
+  [role="menuitem"],[role="option"],[role="radio"],select,
+  input:not([type="hidden"]):not([type="file"])){min-height:44px}
+  :where(button:not(.fv-badge-btn):has(>svg:only-child),
+  a[href]:not(.fv-badge-btn):has(>svg:only-child)){min-width:44px}
+  :where(label:has(>button[role="checkbox"])){min-height:44px}
+}
+@media (min-width:768px){
+  :where(button:not(.fv-badge-btn),a[href]:not(.fv-badge-btn),[role="button"],[role="tab"],
+  [role="menuitem"],[role="option"],[role="radio"]){min-height:32px}
+  :where(button:not(.fv-badge-btn):has(>svg:only-child),
+  a[href]:not(.fv-badge-btn):has(>svg:only-child)){min-width:32px}
+  :where(input:not([type="hidden"]):not([type="file"]):not([type="range"]),select){min-height:36px}
+  /* Date-picker popover keeps its explicit compact heights. */
+  .fv-datepicker button{min-height:0;min-width:0}
+}
